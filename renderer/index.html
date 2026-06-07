@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'">
+  <title>程控电阻卡调试助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题栏 -->
+    <header class="header">
+      <h1>⚡ 程控电阻卡调试助手</h1>
+      <span class="version">v1.0</span>
+      <span class="status-dot" id="statusDot" title="未连接"></span>
+    </header>
+
+    <div class="main-grid">
+      <!-- 左侧控制面板 -->
+      <aside class="control-panel">
+        <!-- 串口设置 -->
+        <section class="panel-section">
+          <h2 class="section-title">🔌 串口设置</h2>
+          <div class="serial-config">
+            <div class="form-row">
+              <label>端口</label>
+              <select id="portSelect">
+                <option value="">-- 选择串口 --</option>
+              </select>
+              <button class="btn btn-sm" id="btnRefresh" title="刷新端口列表">🔄</button>
+            </div>
+            <div class="serial-params">
+              <span>9600</span><span class="param-sep">/</span>
+              <span>8</span><span class="param-sep">/</span>
+              <span>N</span><span class="param-sep">/</span>
+              <span>1</span>
+            </div>
+            <button class="btn btn-primary btn-connect" id="btnConnect">连接</button>
+          </div>
+        </section>
+
+        <!-- 电阻输入 -->
+        <section class="panel-section">
+          <h2 class="section-title">🎯 给定电阻</h2>
+          <div class="resistance-input">
+            <div class="input-row">
+              <input type="number" id="resistanceValue" placeholder="输入电阻值" min="0" max="4294967295" value="2345">
+              <span class="unit">Ω</span>
+            </div>
+            <button class="btn btn-send" id="btnSend" disabled>发送指令</button>
+          </div>
+        </section>
+
+        <!-- 预设值 -->
+        <section class="panel-section">
+          <h2 class="section-title">📌 预设电阻</h2>
+          <div class="preset-grid" id="presetGrid">
+            <button class="btn btn-preset" data-value="1000">1kΩ</button>
+            <button class="btn btn-preset" data-value="2000">2kΩ</button>
+            <button class="btn btn-preset" data-value="5000">5kΩ</button>
+            <button class="btn btn-preset" data-value="10000">10kΩ</button>
+            <button class="btn btn-preset" data-value="15000">15kΩ</button>
+            <button class="btn btn-preset" data-value="20000">20kΩ</button>
+            <button class="btn btn-preset" data-value="50000">50kΩ</button>
+            <button class="btn btn-preset" data-value="100000">100kΩ</button>
+          </div>
+        </section>
+
+        <!-- 自测面板 -->
+        <section class="panel-section">
+          <h2 class="section-title collapsible" id="btnToggleTest">🔬 自测验证 ▾</h2>
+          <div class="self-test-panel" id="selfTestPanel">
+            <button class="btn btn-test" id="btnRunTests">运行全部自测</button>
+            <div class="test-results" id="testResults"></div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 右侧日志区 -->
+      <main class="log-panel">
+        <div class="log-header">
+          <h2 class="section-title">📡 通讯日志</h2>
+          <button class="btn btn-sm" id="btnClearLog">清空</button>
+        </div>
+        <div class="log-content" id="logContent">
+          <div class="log-entry log-system">就绪 — 等待串口连接...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "resistor-card-debugger",
+  "version": "1.0.0",
+  "description": "程控电阻卡调试助手 - Modbus RTU 串口工具",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/integration-test.js"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

@@ -59,6 +59,12 @@ resistor-card-debugger/
 
 基于 **Modbus RTU**，通过 RS-485 串口与程控电阻卡通信。
 
+### 📋 厂家协议文档
+
+![厂家协议文档](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NzU3OTE0NTM4NTNhYTI0OTZiZDc1OGYyNTAyYzAxZTRfOGQxZWI5OGVmOWEyOTc4NTU3ODI5ZGU1MTlmYWM0NWVfSUQ6NzY0ODcwMDcxNTc2MjU2ODQzNV8xNzgwOTMzMTUwOjE3ODEwMTk1NTBfVjM)
+
+> 协议要点：Modbus RTU 写寄存器指令、unsigned long 小端序数据格式、CRC16 低位在前发送
+
 ### 帧格式 (13 字节)
 
 | 字节 | 字段 | 说明 |

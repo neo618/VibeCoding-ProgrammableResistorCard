@@ -3,14 +3,42 @@
   "version": "1.0.0",
   "description": "程控电阻卡调试助手 - Modbus RTU 串口工具",
   "main": "main.js",
+  "author": "neo618",
   "scripts": {
     "start": "node ./node_modules/electron/cli.js .",
-    "test": "node test/integration-test.js"
+    "test": "node test/integration-test.js",
+    "build": "electron-builder --win portable",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.neo618.resistor-card-debugger",
+    "productName": "程控电阻卡调试助手",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "src/**",
+      "node_modules/serialport/**",
+      "node_modules/@serialport/**",
+      "node_modules/debug/**",
+      "node_modules/ms/**"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.exe"
+    }
   },
   "dependencies": {
     "serialport": "^12.0.0"
   },
   "devDependencies": {
-    "electron": "^28.0.0"
+    "electron": "28.0.0",
+    "electron-builder": "^26.15.2"
   }
 }

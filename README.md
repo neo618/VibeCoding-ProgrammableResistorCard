@@ -108,10 +108,10 @@ cd resistor-card-debugger
 npm install
 ```
 
-> 如果 Electron 下载慢，使用国内镜像：
-> ```bash
-> $env:ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
-> npm install
+> ⚠️ **国内用户注意**：Electron 二进制需要从 GitHub 下载，可能失败。
+> 如遇到 `Cannot find module 'electron'`，运行：
+> ```powershell
+> .\install-electron-cn.ps1
 > ```
 
 ### 运行

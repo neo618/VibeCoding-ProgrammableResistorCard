@@ -1,5 +1,4 @@
 const { SerialPort } = require('serialport');
-const { ReadlineParser } = require('@serialport/parser-readline');
 
 const DEFAULT_OPTIONS = {
   baudRate: 9600,
@@ -30,25 +29,49 @@ async function listPorts() {
 
 function openPort(comPath, options = {}) {
   return new Promise((resolve, reject) => {
-    const opts = { ...DEFAULT_OPTIONS, ...options, path: comPath };
+    try {
+      // 先关闭旧连接
+      if (port) {
+        try { port.close(() => {}); } catch (_) {}
+        port = null;
+      }
 
-    port = new SerialPort(opts, (err) => {
-      if (err) { reject(err); return; }
+      const opts = { ...DEFAULT_OPTIONS, ...options, path: comPath };
 
-      port.on('data', (data) => {
-        if (onDataCallback) onDataCallback(Array.from(data));
+      port = new SerialPort(opts);
+
+      port.on('open', () => {
+        port.on('data', (data) => {
+          if (onDataCallback) {
+            onDataCallback(Buffer.isBuffer(data) ? Array.from(data) : Array.from(data));
+          }
+        });
+
+        port.on('error', (err) => {
+          if (onStatusCallback) onStatusCallback({ type: 'error', message: err.message });
+        });
+
+        port.on('close', () => {
+          port = null;
+          if (onStatusCallback) onStatusCallback({ type: 'closed', message: '串口已关闭' });
+        });
+
+        resolve({ success: true, path: comPath, options: opts });
       });
 
       port.on('error', (err) => {
-        if (onStatusCallback) onStatusCallback({ type: 'error', message: err.message });
+        port = null;
+        reject(err);
       });
 
-      port.on('close', () => {
-        if (onStatusCallback) onStatusCallback({ type: 'closed', message: '串口已关闭' });
+      // 手动打开
+      port.open((err) => {
+        if (err) { port = null; reject(err); }
+        // 'open' 事件会触发 resolve
       });
-
-      resolve({ success: true, path: comPath, options: opts });
-    });
+    } catch (err) {
+      reject(err);
+    }
   });
 }
 

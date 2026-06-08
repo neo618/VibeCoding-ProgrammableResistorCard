@@ -4,7 +4,7 @@
   "description": "程控电阻卡调试助手 - Modbus RTU 串口工具",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
+    "start": "node ./node_modules/electron/cli.js .",
     "test": "node test/integration-test.js"
   },
   "dependencies": {
